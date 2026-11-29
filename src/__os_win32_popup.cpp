@@ -1,3 +1,4 @@
+#include <acul/utility.hpp>
 #include <acul/io/fs/path.hpp>
 #include <awin/popup.hpp>
 #include <windows.h>
@@ -33,7 +34,7 @@ namespace awin
             return MB_ICONINFORMATION;
         }
 
-        int buttons_to_flags(std::initializer_list<Buttons> buttons)
+        int buttons_to_flags(acul::initializer_list<Buttons> buttons)
         {
             int mask = 0x0;
             for (auto btn : buttons)
@@ -62,7 +63,7 @@ namespace awin
             return MB_OK;
         }
 
-        Buttons message_box(const char *message, const char *title, Style style, std::initializer_list<Buttons> buttons,
+        Buttons message_box(const char *message, const char *title, Style style, acul::initializer_list<Buttons> buttons,
                             awin::Window *parent)
         {
             UINT icon_flag = style_to_icon(style);

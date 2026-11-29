@@ -1,9 +1,9 @@
 #ifndef APP_AWIN_POPUP_H
 #define APP_AWIN_POPUP_H
 
+#include <acul/utility.hpp>
 #include <acul/string/string.hpp>
 #include <acul/vector.hpp>
-#include <initializer_list>
 #include "awin.hpp"
 
 namespace awin
@@ -31,7 +31,7 @@ namespace awin
 
         // Displays a popup window with a message, title, and configurable style and buttons.
         AWIN_EXPORT Buttons message_box(const char *message, const char *title, Style style = Style::info,
-                                       std::initializer_list<Buttons> buttons = {Buttons::ok},
+                                       acul::initializer_list<Buttons> buttons = {Buttons::ok},
                                        awin::Window *parent = nullptr);
 
         // Displays a popup with "Yes" and "No" options, returning true if "Yes" is selected.

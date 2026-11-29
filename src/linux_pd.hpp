@@ -16,7 +16,6 @@ namespace awin
 
     struct Cursor::Platform
     {
-        ~Platform();
     };
 
     inline Cursor::Platform *get_cursor_pd(Cursor *cursor) { return cursor->_pd; }

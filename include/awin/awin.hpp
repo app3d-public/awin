@@ -8,6 +8,8 @@
 #ifndef APP_AWIN_AWIN_H
 #define APP_AWIN_AWIN_H
 
+#include <acul/math.hpp>
+#include <acul/type_traits.hpp>
 #include <acul/event.hpp>
 #include <acul/log.hpp>
 #include <acul/point.hpp>
@@ -268,7 +270,7 @@ namespace awin
             repeat_end = 0x4
         };
 
-        using flag_bitmask = std::true_type;
+        using flag_bitmask = acul::true_type;
     };
 
     using ResizeFlags = acul::flags<ResizeFlagBits>;

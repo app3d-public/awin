@@ -15,6 +15,12 @@ namespace awin
         HCURSOR cursor = NULL;
     };
 
+    void Cursor::destroy()
+    {
+        acul::mem_allocator<Platform>::deallocate(_pd);
+        _pd = nullptr;
+    }
+
     bool Cursor::valid() const { return _pd->cursor != NULL; }
 
     namespace platform

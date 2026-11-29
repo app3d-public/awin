@@ -1,3 +1,4 @@
+#include <acul/utility.hpp>
 #include <awin/awin.hpp>
 #include <cstdlib>
 #include "../env.hpp"
@@ -63,7 +64,7 @@ namespace awin::platform::wayland
             monitor.physical_size_mm = output.physical_size;
             monitor.content_scale.x = output.scale > 0 ? static_cast<f32>(output.scale) : 1.f;
             monitor.content_scale.y = monitor.content_scale.x;
-            result.push_back(std::move(monitor));
+            result.push_back(acul::move(monitor));
         }
         if (!result.empty()) g_env->primary_monitor = &result[0];
         return !result.empty();

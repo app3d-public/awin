@@ -1509,11 +1509,8 @@ namespace awin
         void destroy_cursor(Cursor::Platform *cursor)
         {
             auto *x11_cursor = (X11Cursor *)cursor;
-            if (x11_cursor->handle)
-            {
-                g_ctx->xlib.XFreeCursor(g_ctx->display, x11_cursor->handle);
-                x11_cursor->handle = 0;
-            }
+            if (x11_cursor->handle) g_ctx->xlib.XFreeCursor(g_ctx->display, x11_cursor->handle);
+            acul::release(x11_cursor);
         }
 
         bool is_cursor_valid(const Cursor::Platform *cursor)

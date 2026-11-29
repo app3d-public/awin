@@ -1,3 +1,4 @@
+#include <acul/utility.hpp>
 #include <acul/string/string.hpp>
 #include <acul/string/string_view.hpp>
 #include <awin/awin.hpp>
@@ -1005,7 +1006,7 @@ namespace awin::platform::x11
                             if (target == XA_STRING)
                                 out = convert_latin1_to_utf8(aggregate);
                             else
-                                out = std::move(aggregate);
+                                out = acul::move(aggregate);
                         }
                         break;
                     }

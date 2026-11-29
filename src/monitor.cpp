@@ -1,5 +1,5 @@
+#include <acul/algorithm.hpp>
 #include <acul/map.hpp>
-#include <algorithm>
 #include <awin/awin.hpp>
 #include "env.hpp"
 
@@ -37,10 +37,10 @@ namespace awin
 
         static i64 intersection_area(const Rect &lhs, const Rect &rhs)
         {
-            const i32 left = std::max(lhs.x, rhs.x);
-            const i32 top = std::max(lhs.y, rhs.y);
-            const i32 right = std::min(lhs.x + lhs.width, rhs.x + rhs.width);
-            const i32 bottom = std::min(lhs.y + lhs.height, rhs.y + rhs.height);
+            const i32 left = acul::max(lhs.x, rhs.x);
+            const i32 top = acul::max(lhs.y, rhs.y);
+            const i32 right = acul::min(lhs.x + lhs.width, rhs.x + rhs.width);
+            const i32 bottom = acul::min(lhs.y + lhs.height, rhs.y + rhs.height);
             if (right <= left || bottom <= top) return 0;
             return static_cast<i64>(right - left) * static_cast<i64>(bottom - top);
         }

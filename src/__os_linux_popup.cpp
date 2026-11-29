@@ -1,3 +1,4 @@
+#include <acul/utility.hpp>
 #include <acul/string/sstream.hpp>
 #include <acul/string/string.hpp>
 #include <awin/popup.hpp>
@@ -51,7 +52,7 @@ namespace awin::popup
         ctx.init = true;
     }
 
-    Buttons message_box(const char *message, const char *title, Style style, std::initializer_list<Buttons> buttons,
+    Buttons message_box(const char *message, const char *title, Style style, acul::initializer_list<Buttons> buttons,
                         awin::Window *)
     {
         if (!ctx.init) init_ctx();

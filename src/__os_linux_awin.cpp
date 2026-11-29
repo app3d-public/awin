@@ -178,12 +178,14 @@ namespace awin
         }
     } // namespace platform
 
-    Cursor::Platform::~Platform()
+    void Cursor::destroy()
     {
-        if (platform::pd.ccall.destroy) platform::pd.ccall.destroy(this);
+        if (!_pd) return;
+        platform::pd.ccall.destroy(_pd);
+        _pd = nullptr;
     }
 
-    bool Cursor::valid() const { return platform::pd.ccall.valid(_pd); }
+    bool Cursor::valid() const { return _pd && platform::pd.ccall.valid(_pd); }
 
     Window::Window(const acul::string &title, i32 width, i32 height, WindowFlags flags)
         : _data(platform::pd.pcall.alloc_window_data())

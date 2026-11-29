@@ -1,6 +1,6 @@
+#include <acul/algorithm.hpp>
 #include <awin/native_access.hpp>
 #include <awin/awin.hpp>
-#include <algorithm>
 #include <fcntl.h>
 #include <linux/input-event-codes.h>
 #include <sys/mman.h>
@@ -726,8 +726,8 @@ namespace awin
             {
                 if (window->fallback.decorations)
                 {
-                    window->pending.dimensions.x = std::max(0, width - AWIN_BORDER_SIZE * 2);
-                    window->pending.dimensions.y = std::max(0, height - AWIN_BORDER_SIZE - AWIN_CAPTION_HEIGHT);
+                    window->pending.dimensions.x = acul::max(0, width - AWIN_BORDER_SIZE * 2);
+                    window->pending.dimensions.y = acul::max(0, height - AWIN_BORDER_SIZE - AWIN_CAPTION_HEIGHT);
                 }
                 else
                     window->pending.dimensions = {width, height};
@@ -747,8 +747,8 @@ namespace awin
 
         static bool resize_window(WaylandWindowData *window, acul::point<int> dimensions)
         {
-            dimensions.x = std::max(dimensions.x, 1);
-            dimensions.y = std::max(dimensions.y, 1);
+            dimensions.x = acul::max(dimensions.x, 1);
+            dimensions.y = acul::max(dimensions.y, 1);
 
             if (dimensions.x == window->dimenstions.x && dimensions.y == window->dimenstions.y) return false;
             window->dimenstions = dimensions;
@@ -1209,9 +1209,9 @@ namespace awin
             Output *_output = (Output *)wl_output_get_user_data(output);
             if (!window || !_output) return;
             window->output = _output;
-            if (std::find(_output->windows.begin(), _output->windows.end(), window) == _output->windows.end())
+            if (acul::find(_output->windows.begin(), _output->windows.end(), window) == _output->windows.end())
                 _output->windows.push_back(window);
-            auto it = std::find_if(window->output_scales.begin(), window->output_scales.end(),
+            auto it = acul::find_if(window->output_scales.begin(), window->output_scales.end(),
                                    [output](const OutputScale &scale) { return scale.output == output; });
             if (it == window->output_scales.end()) window->output_scales.emplace_back(output, _output->scale);
             else it->factor = _output->scale;
@@ -1226,12 +1226,12 @@ namespace awin
             WaylandWindowData *window = (WaylandWindowData *)user_data;
             Output *_output = (Output *)wl_output_get_user_data(output);
             if (!window || !_output) return;
-            auto itw = std::find(_output->windows.begin(), _output->windows.end(), window);
+            auto itw = acul::find(_output->windows.begin(), _output->windows.end(), window);
             if (itw != _output->windows.end()) _output->windows.erase(itw);
 
             if (window->output == _output) window->output = nullptr;
 
-            auto it = std::find_if(window->output_scales.begin(), window->output_scales.end(),
+            auto it = acul::find_if(window->output_scales.begin(), window->output_scales.end(),
                                    [output](auto &s) { return s.output == output; });
             if (it != window->output_scales.end())
             {
@@ -1301,7 +1301,7 @@ namespace awin
         void destroy(WindowData *window_data)
         {
             auto *wl_data = (WaylandWindowData *)window_data;
-            auto it = std::find(g_ctx->windows.begin(), g_ctx->windows.end(), wl_data);
+            auto it = acul::find(g_ctx->windows.begin(), g_ctx->windows.end(), wl_data);
             if (it != g_ctx->windows.end()) g_ctx->windows.erase(it);
             if (wl_data == g_ctx->pointer_focus) g_ctx->pointer_focus = NULL;
             if (wl_data == g_ctx->keyboard_focus) g_ctx->keyboard_focus = NULL;
@@ -1309,7 +1309,7 @@ namespace awin
             for (auto &output : g_ctx->outputs)
             {
                 auto &windows = output.windows;
-                windows.erase(std::remove(windows.begin(), windows.end(), wl_data), windows.end());
+                windows.erase(acul::remove(windows.begin(), windows.end(), wl_data), windows.end());
             }
             if (wl_data->fractional_scale) wp_fractional_scale_v1_destroy(wl_data->fractional_scale);
             if (wl_data->scaling_viewport) wp_viewport_destroy(wl_data->scaling_viewport);
@@ -1756,8 +1756,8 @@ namespace awin
         void destroy_cursor(Cursor::Platform *pd)
         {
             auto *wl_cursor = (WaylandCursor *)pd;
-            if (wl_cursor->handle) return;
-            if (wl_cursor->buffer) wl_buffer_destroy(wl_cursor->buffer);
+            if (!wl_cursor->handle && wl_cursor->buffer) wl_buffer_destroy(wl_cursor->buffer);
+            acul::release(wl_cursor);
         }
 
         bool is_cursor_valid(const Cursor::Platform *pd)

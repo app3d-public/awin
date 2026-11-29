@@ -1,5 +1,6 @@
 #pragma once
 
+#include <acul/array.hpp>
 #include <acul/lut_table.hpp>
 #include <acul/pair.hpp>
 #include <awin/types.hpp>
@@ -14,7 +15,7 @@ namespace awin::platform
 
         static constexpr enum_type unknown = io::Key::unknown;
 
-        static ACUL_CONSTEVAL void fill_lut_table(std::array<enum_type, 256> &a)
+        static ACUL_CONSTEVAL void fill_lut_table(acul::array<enum_type, 256> &a)
         {
             a[VK_SPACE] = io::Key::space;
             a[VK_OEM_7] = io::Key::apostroph;

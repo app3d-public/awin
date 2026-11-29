@@ -1,3 +1,4 @@
+#include <acul/utility.hpp>
 #include <acul/string/string.hpp>
 #include "env.hpp"
 #include <windows.h>
@@ -72,7 +73,7 @@ namespace awin::platform
             monitor.name = acul::utf16_to_utf8(w_name);
             monitor.system_name = acul::utf16_to_utf8((const c16 *)(adapter.DeviceName));
             const bool primary = fill_monitor_metrics(adapter.DeviceName, monitor);
-            result.push_back(std::move(monitor));
+            result.push_back(acul::move(monitor));
             return primary;
         }
     } // namespace

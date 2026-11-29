@@ -1,3 +1,4 @@
+#include <acul/algorithm.hpp>
 #include <acul/list.hpp>
 #include <sys/timerfd.h>
 #include <xkbcommon/xkbcommon.h>
@@ -69,7 +70,7 @@ namespace awin::platform::wayland
         if (!window->scale_framebuffer || window->fractional_scale) return;
         // Get the scale factor from the highest scale monitor.
         i32 max_scale = 1;
-        for (const auto &scale : window->output_scales) max_scale = std::max(max_scale, scale.factor);
+        for (const auto &scale : window->output_scales) max_scale = acul::max(max_scale, scale.factor);
 
         // Only change the framebuffer size if the scale changed.
         if (window->buffer_scale != max_scale)
@@ -121,7 +122,7 @@ namespace awin::platform::wayland
             return;
         }
 
-        version = std::min(version, (u32)WL_OUTPUT_NAME_SINCE_VERSION);
+        version = acul::min(version, (u32)WL_OUTPUT_NAME_SINCE_VERSION);
 
         wl_output *handle = (wl_output *)wl_registry_bind(g_ctx->registry, name, &wl_output_interface, version);
         if (!handle) return;
@@ -142,7 +143,7 @@ namespace awin::platform::wayland
         if (strcmp(interface, "wl_compositor") == 0)
         {
             g_ctx->compositor =
-                (wl_compositor *)wl_registry_bind(registry, name, &wl_compositor_interface, std::min(3U, version));
+                (wl_compositor *)wl_registry_bind(registry, name, &wl_compositor_interface, acul::min(3U, version));
         }
         else if (strcmp(interface, "wl_subcompositor") == 0)
             g_ctx->subcompositor = (wl_subcompositor *)wl_registry_bind(registry, name, &wl_subcompositor_interface, 1);
@@ -154,7 +155,7 @@ namespace awin::platform::wayland
         {
             if (!g_ctx->seat)
             {
-                g_ctx->seat = (wl_seat *)wl_registry_bind(registry, name, &wl_seat_interface, std::min(4U, version));
+                g_ctx->seat = (wl_seat *)wl_registry_bind(registry, name, &wl_seat_interface, acul::min(4U, version));
                 add_seat_listener(g_ctx->seat);
 
                 if (wl_seat_get_version(g_ctx->seat) >= WL_KEYBOARD_REPEAT_INFO_SINCE_VERSION)
@@ -190,13 +191,13 @@ namespace awin::platform::wayland
 
     static void registry_handle_global_remove(void *user_data, wl_registry *registry, u32 name)
     {
-        auto it = std::find_if(g_ctx->outputs.begin(), g_ctx->outputs.end(),
+        auto it = acul::find_if(g_ctx->outputs.begin(), g_ctx->outputs.end(),
                                [name](const Output &output) { return output.name_id == name; });
         if (it == g_ctx->outputs.end()) return;
         for (auto *window : it->windows)
         {
             if (window->output == &*it) window->output = nullptr;
-            auto scale_it = std::find_if(window->output_scales.begin(), window->output_scales.end(),
+            auto scale_it = acul::find_if(window->output_scales.begin(), window->output_scales.end(),
                                          [handle = it->handle](const OutputScale &scale) {
                                              return scale.output == handle;
                                          });

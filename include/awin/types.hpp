@@ -1,6 +1,7 @@
 #ifndef APP_AWIN_TYPES_H
 #define APP_AWIN_TYPES_H
 
+#include <acul/type_traits.hpp>
 #include <acul/enum.hpp>
 #include <acul/point.hpp>
 #include <acul/scalars.hpp>
@@ -174,7 +175,7 @@ namespace awin
                 caps_lock = 0x0010,
                 num_lock = 0x0020
             };
-            using flag_bitmask = std::true_type;
+            using flag_bitmask = acul::true_type;
         };
 
         using KeyMode = acul::flags<KeyModeBits>;
@@ -219,11 +220,7 @@ namespace awin
         // Assign cursor to the platform context
         void assign(Window *window);
 
-        void reset()
-        {
-            acul::mem_allocator<Platform>::deallocate(_pd);
-            _pd = nullptr;
-        }
+        AWIN_EXPORT void destroy();
 
     private:
         Platform *_pd;
@@ -246,7 +243,7 @@ namespace awin
             maximized = 0x00100,    // Maximized.
             extended_nc_area = 0x00200,
         };
-        using flag_bitmask = std::true_type;
+        using flag_bitmask = acul::true_type;
     };
 
     // Flags for window creation, stored as u8 for memory efficiency.
@@ -264,7 +261,7 @@ namespace awin
             active_resizing = 0x10
         };
 
-        using flag_bitmask = std::true_type;
+        using flag_bitmask = acul::true_type;
     };
 
     using WindowStateFlags = acul::flags<WindowStateFlagBits>;

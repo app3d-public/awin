@@ -1,5 +1,6 @@
+#include <acul/math.hpp>
+#include <acul/utility.hpp>
 #include <awin/awin.hpp>
-#include <cmath>
 #include <cstdlib>
 #include <cstring>
 #include "platform.hpp"
@@ -20,7 +21,7 @@ namespace awin::platform::x11
         inline int calculate_refresh_rate(const XRRModeInfo *mode)
         {
             if (!mode || !mode->hTotal || !mode->vTotal) return 0;
-            return static_cast<int>(std::lround((double)mode->dotClock / ((double)mode->hTotal * (double)mode->vTotal)));
+            return static_cast<int>(acul::math::lround((double)mode->dotClock / ((double)mode->hTotal * (double)mode->vTotal)));
         }
 
         inline const XRRModeInfo *get_mode_info(const XRRScreenResources *sr, RRMode id)
@@ -82,7 +83,7 @@ namespace awin::platform::x11
             monitor.content_scale = g_ctx->dpi;
             if (monitor.content_scale.x <= 0.f) monitor.content_scale.x = 1.f;
             if (monitor.content_scale.y <= 0.f) monitor.content_scale.y = 1.f;
-            result.push_back(std::move(monitor));
+            result.push_back(acul::move(monitor));
             g_env->primary_monitor = result.empty() ? nullptr : &result[0];
             return true;
         }
@@ -142,7 +143,7 @@ namespace awin::platform::x11
 
             int width_mm = oi->mm_width;
             int height_mm = oi->mm_height;
-            if (ci->rotation == RR_Rotate_90 || ci->rotation == RR_Rotate_270) std::swap(width_mm, height_mm);
+            if (ci->rotation == RR_Rotate_90 || ci->rotation == RR_Rotate_270) acul::swap(width_mm, height_mm);
             if (width_mm <= 0 || height_mm <= 0)
             {
                 width_mm = static_cast<int>(ci->width * 25.4f / 96.f);
@@ -155,7 +156,7 @@ namespace awin::platform::x11
 
             const size_t index = result.size();
             if (primary != None && sr->outputs[i] == primary) primary_index = index;
-            result.push_back(std::move(monitor));
+            result.push_back(acul::move(monitor));
 
             randr.XRRFreeCrtcInfo(ci);
             randr.XRRFreeOutputInfo(oi);

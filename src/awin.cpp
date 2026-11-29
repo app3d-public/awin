@@ -1,3 +1,4 @@
+#include <acul/math.hpp>
 #include <awin/awin.hpp>
 #include <cmath>
 #include "env.hpp"
@@ -36,7 +37,7 @@ namespace awin
     {
         if (this != &other)
         {
-            if (_pd != other._pd) reset();
+            if (_pd != other._pd) destroy();
 
             _pd = other._pd;
             other._pd = nullptr;
@@ -89,7 +90,7 @@ namespace awin
             acul::release(platform::g_env->next_window_background_hint);
             platform::g_env->next_window_background_hint = nullptr;
         }
-        platform::g_env->default_cursor.reset();
+        platform::g_env->default_cursor.destroy();
         platform::destroy_platform();
         acul::release(platform::g_env);
         platform::g_env = nullptr;
@@ -103,7 +104,7 @@ namespace awin
 
     void set_time(f64 time)
     {
-        if (std::isnan(time) || time < 0.0 || time > 18446744073.0)
+        if (acul::math::isnan(time) || time < 0.0 || time > 18446744073.0)
         {
             AWIN_LOG_ERROR("invalid time value: %f", time);
             return;

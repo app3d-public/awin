@@ -1,5 +1,6 @@
 #pragma once
 
+#include <acul/array.hpp>
 #include <acul/list.hpp>
 #include <acul/lut_table.hpp>
 #include <awin/symbol_export.h>
@@ -174,7 +175,7 @@ namespace awin::platform::wayland
 
         static constexpr enum_type unknown = io::Key::unknown;
 
-        static consteval void fill_lut_table(std::array<enum_type, 256> &a)
+        static consteval void fill_lut_table(acul::array<enum_type, 256> &a)
         {
             a[KEY_SPACE] = io::Key::space;
             a[KEY_APOSTROPHE] = io::Key::apostroph;
@@ -365,10 +366,10 @@ namespace awin::platform::wayland
 
     struct WaylandCursor : Cursor::Platform
     {
-        wl_cursor *handle;
-        wl_buffer *buffer;
-        acul::point<int> size, hot;
-        int current_image;
+        wl_cursor *handle = nullptr;
+        wl_buffer *buffer = nullptr;
+        acul::point<int> size{}, hot{};
+        int current_image = 0;
     };
 
     void add_seat_listener(wl_seat *seat);

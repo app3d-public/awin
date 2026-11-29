@@ -411,7 +411,7 @@ namespace awin::platform::x11
         if (!g_ctx) return;
 
         auto &xlib = g_ctx->xlib;
-        if (g_ctx->hidden_cursor.handle) destroy_cursor(&g_ctx->hidden_cursor);
+        if (g_ctx->hidden_cursor.handle) xlib.XFreeCursor(g_ctx->display, g_ctx->hidden_cursor.handle);
 
         if (g_ctx->helper_window)
         {

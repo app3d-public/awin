@@ -1,3 +1,4 @@
+#include <acul/exception/exception.hpp>
 #include <awin/integration/agrb.hpp>
 #include <awin/native_access.hpp>
 
@@ -108,7 +109,7 @@ namespace awin::integration
         {
             return static_cast<vk::Result>(e.code().value());
         }
-        catch (const std::exception &e)
+        catch (const acul::std_exception &e)
         {
             return vk::Result::eErrorInitializationFailed;
         }
